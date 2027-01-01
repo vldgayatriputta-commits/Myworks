@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy New Year 2027!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="newyear.css">
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="logo" href="#home">✨ 2027</a>
+    <nav aria-label="Main">
+      <a href="#wishes">Wishes</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#goals">My Dreams</a>
+    </nav>
+    <div class="tools">
+      <span id="clock" aria-label="Current time">--:--:--</span>
+      <button id="themeBtn" class="chip" type="button">🎨 Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <canvas id="fireworks" aria-hidden="true"></canvas>
+      <div id="sparkles" aria-hidden="true"></div>
+      <div class="hero-content">
+        <h1>HAPPY NEW YEAR <span>2027!</span></h1>
+        <p class="subtitle">A New Beginning, A Thousand New Possibilities.</p>
+        <div class="buttons">
+          <a class="btn primary" href="#wishes">Explore the Celebration</a>
+          <button id="wishBtn" class="btn glass" type="button">Make a Wish</button>
+        </div>
+        <p id="countTitle" class="count-title"></p>
+        <div class="countdown glass">
+          <div><strong id="days">0</strong><span>Days</span></div>
+          <div><strong id="hours">0</strong><span>Hours</span></div>
+          <div><strong id="mins">0</strong><span>Minutes</span></div>
+          <div><strong id="secs">0</strong><span>Seconds</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="wishes" class="section">
+      <h2>Wishes for the Year Ahead</h2>
+      <div class="grid">
+        <article class="card c1"><b>😊</b><h3>Happiness</h3><p>May small joys find you every day and big ones surprise you often.</p></article>
+        <article class="card c2"><b>🏆</b><h3>Success</h3><p>May your hard work open doors you once only dreamed of.</p></article>
+        <article class="card c3"><b>🤝</b><h3>Friendship</h3><p>May your table be full and your people stay close.</p></article>
+        <article class="card c4"><b>📚</b><h3>Learning</h3><p>May every question lead you somewhere wonderful.</p></article>
+        <article class="card c5"><b>🌙</b><h3>Dreams</h3><p>May the wish you whisper tonight grow into a plan.</p></article>
+        <article class="card c6"><b>🌅</b><h3>New Beginnings</h3><p>May you start fresh, with courage and a light heart.</p></article>
+      </div>
+      <div class="generator glass">
+        <p id="randomWish" aria-live="polite">Your surprise wish is waiting.</p>
+        <button id="randomBtn" class="btn primary" type="button">Give Me a Wish</button>
+        <button id="confettiBtn" class="btn glass" type="button">Launch Confetti 🎉</button>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <h2>Celebration Gallery</h2>
+      <div class="gallery">
+        <figure class="tile wide"><div class="art fire">🎆</div><figcaption>Midnight Fireworks</figcaption></figure>
+        <figure class="tile"><div class="art balloons">🎈🎈🎈</div><figcaption>Balloons Aloft</figcaption></figure>
+        <figure class="tile"><div class="art confetti-art">🎊</div><figcaption>Confetti Rain</figcaption></figure>
+        <figure class="tile"><div class="art lights">🏮✨🏮</div><figcaption>Glowing Lights</figcaption></figure>
+        <figure class="tile"><div class="art toast">🥂</div><figcaption>A Toast to 2027</figcaption></figure>
+        <figure class="tile wide"><div class="art party">🥳🎶🎇</div><figcaption>Party Till Sunrise</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="goals" class="section">
+      <h2>My Dreams for 2027</h2>
+      <p class="lead">Tap the dreams you want to chase this year.</p>
+      <div class="grid">
+        <button class="goal" type="button" aria-pressed="false"><b>🌱</b><strong>Personal Growth</strong><span>Build one habit that makes you proud.</span></button>
+        <button class="goal" type="button" aria-pressed="false"><b>🎓</b><strong>Education</strong><span>Finish a course or master a new subject.</span></button>
+        <button class="goal" type="button" aria-pressed="false"><b>💼</b><strong>Career</strong><span>Take the step you have been postponing.</span></button>
+        <button class="goal" type="button" aria-pressed="false"><b>🎨</b><strong>Creativity</strong><span>Make something just for the fun of it.</span></button>
+        <button class="goal" type="button" aria-pressed="false"><b>💪</b><strong>Health</strong><span>Move, rest and look after yourself.</span></button>
+        <button class="goal" type="button" aria-pressed="false"><b>💛</b><strong>Happiness</strong><span>Make more time for what and who you love.</span></button>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+      <p id="goalText" class="lead" aria-live="polite">0 of 6 dreams chosen</p>
+    </section>
+  </main>
+
+  <footer>
+    <h2>Cheers to New Beginnings – Welcome 2027!</h2>
+    <div class="socials">
+      <a href="#" aria-label="Facebook">f</a>
+      <a href="#" aria-label="Instagram">📷</a>
+      <a href="#" aria-label="X">𝕏</a>
+      <a href="#" aria-label="YouTube">▶</a>
+    </div>
+    <p>Made with joy for a bright new year.</p>
+  </footer>
+
+  <dialog id="popup" aria-labelledby="popupTitle">
+    <h2 id="popupTitle">🎇 Make a Wish</h2>
+    <p id="greeting">Tell us your name for a greeting made just for you.</p>
+    <input id="nameInput" type="text" maxlength="30" placeholder="Your name" aria-label="Your name">
+    <div class="buttons">
+      <button id="greetBtn" class="btn primary" type="button">Greet Me</button>
+      <button id="closeBtn" class="btn glass" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <script src="newyear.js"></script>
+</body>
+</html>
